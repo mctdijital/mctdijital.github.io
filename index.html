@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCT — Excel, veri ve web işleriniz, net fiyat ve zamanında teslim</title>
+<meta name="claude:search" content="One-page agency website for MCT, a freelance studio offering Excel automation, data reporting, documents and landing pages. Visitors read services, process and terms, try a small demo spreadsheet, and send a quote request. Clean light design with a dark services band, Turkish and English.">
+<meta name="description" content="MCT; Excel otomasyonu, veri analizi ve raporlama, Word/PDF/PowerPoint belgeleri ve landing page hazırlar. 24 saat içinde sabit fiyat teklifi.">
+<meta property="og:title" content="MCT — Excel, veri ve web işleriniz">
+<meta property="og:description" content="Dağınık tabloları düzenli sistemlere, verileri anlaşılır raporlara çeviriyoruz. Türkçe & English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5EF; --card:#FFFFFF; --ink:#16211C; --muted:#5B655F; --line:#E3DFD3;
+  --green:#1E6B4F; --green-2:#2E8B66; --green-soft:#E4F0E9; --amber:#E8A33D;
+  --r:14px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.02em;line-height:1.12}
+h1{font-size:clamp(2.3rem,5.4vw,3.9rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+h3{font-size:1.25rem;font-weight:500}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:620px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,background .15s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.btn-ghost{background:transparent;color:var(--ink)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-color:var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:Fraunces,serif;font-weight:650;font-size:1.5rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#fff;border-radius:2px;opacity:.9}.logo-mark i:nth-child(4){background:var(--amber)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 12px;font:600 .8rem Inter;cursor:pointer;color:var(--muted)}
+.lang button.on{background:var(--ink);color:#fff}
+@media(max-width:860px){.nav-links a:not(.btn){display:none}.nav-links{gap:12px}}
+
+/* hero */
+.hero{padding:72px 0 90px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lead{margin:22px 0 32px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.promise{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:.92rem}
+.promise span::before{content:"✓";color:var(--green);font-weight:700;margin-right:7px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+
+/* sheet demo */
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -30px rgba(22,33,28,.25);overflow:hidden}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.demo-tag{font-family:"JetBrains Mono",monospace;font-size:.7rem;background:#FFF4E0;color:#8A5A12;padding:3px 8px;border-radius:6px}
+table.grid{width:100%;border-collapse:collapse;font-size:.9rem}
+.grid th{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:.72rem;color:var(--muted);text-align:left;padding:9px 14px;background:#FAF9F5;border-bottom:1px solid var(--line)}
+.grid td{padding:10px 14px;border-bottom:1px solid #F0EDE4}
+.grid td.n{text-align:right;font-variant-numeric:tabular-nums}
+.grid tr.new td{animation:flash 1.2s ease}
+@keyframes flash{from{background:var(--green-soft)}to{background:transparent}}
+.sheet-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.kpi{padding:14px 16px;border-right:1px solid var(--line)}.kpi:last-child{border:0}
+.kpi b{display:block;font-family:Fraunces,serif;font-size:1.35rem;font-weight:650}
+.kpi small{color:var(--muted);font-size:.75rem}
+.bars{display:flex;align-items:flex-end;gap:6px;height:54px;padding:0 16px 14px}
+.bars i{flex:1;background:var(--green-soft);border-radius:4px 4px 0 0;transition:height .6s}
+.bars i.hi{background:var(--green)}
+.sheet-btn{margin:0 16px 16px;width:calc(100% - 32px);justify-content:center;font-size:.88rem;padding:10px}
+
+/* problems */
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.pain p:first-child{font-family:Fraunces,serif;font-size:1.15rem;margin-bottom:10px}
+.pain p.fix{color:var(--green);font-weight:600;font-size:.95rem}
+.pain p.fix::before{content:"→ "}
+@media(max-width:860px){.pains{grid-template-columns:1fr}}
+
+/* services */
+.svc-wrap{background:var(--ink);color:#EDEBE4;border-radius:28px;padding:72px 56px}
+.svc-wrap .eyebrow{color:#8FD1B2}.svc-wrap .lead{color:#A9B1AC}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2B3832;border:1px solid #2B3832;border-radius:18px;overflow:hidden;margin-top:44px}
+.svc{background:var(--ink);padding:30px 28px;transition:background .2s}
+.svc:hover{background:#1D2A24}
+.svc .num{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:#8FD1B2}
+.svc h3{margin:12px 0 10px;color:#fff}
+.svc p{color:#A9B1AC;font-size:.95rem}
+.svc ul{list-style:none;margin-top:14px;font-size:.88rem;color:#CFD5D1}
+.svc li{padding:3px 0}.svc li::before{content:"· ";color:#8FD1B2}
+.svc.cta{background:var(--green);display:flex;flex-direction:column;justify-content:space-between}
+.svc.cta p{color:#E4F0E9}
+.svc.cta .btn{background:#fff;color:var(--green);border-color:#fff;align-self:flex-start;margin-top:20px}
+@media(max-width:900px){.svcs{grid-template-columns:1fr}.svc-wrap{padding:48px 22px}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:18px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--green)}
+.step h3{margin:8px 0}
+.step p{color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+
+/* deal */
+.deal{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.box ul{list-style:none;margin-top:14px}
+.box li{padding:9px 0;border-bottom:1px dashed var(--line);display:flex;gap:12px}
+.box li:last-child{border:0}
+.box li b{color:var(--green);min-width:20px}
+.box.hl{background:var(--green-soft);border-color:#C6DFD1}
+@media(max-width:860px){.deal{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:780px;margin-top:34px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+
+/* contact */
+.contact{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:60px 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+form label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:.95rem;background:var(--paper)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:transparent}
+textarea{min-height:110px;resize:vertical}
+.contact-ways{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.cway{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:500}
+.cway:hover{border-color:var(--green)}
+.cway small{display:block;color:var(--muted);font-weight:400}
+.note{font-size:.82rem;color:var(--muted);margin-top:12px}
+@media(max-width:860px){.contact{grid-template-columns:1fr;padding:36px 22px}}
+
+footer{padding:40px 0;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="top">
+ <div class="wrap"><nav>
+  <a href="#" class="logo"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>MCT</a>
+  <div class="nav-links">
+   <a href="#hizmetler" data-i="nav1">Hizmetler</a>
+   <a href="#surec" data-i="nav2">Süreç</a>
+   <a href="#sss" data-i="nav3">SSS</a>
+   <div class="lang"><button data-l="tr" class="on">TR</button><button data-l="en">EN</button></div>
+   <a href="#iletisim" class="btn btn-primary" style="padding:10px 18px;color:#fff" data-i="navcta">Teklif al</a>
+  </div>
+ </nav></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <p class="eyebrow" data-i="h_eye">Excel · Veri · Belge · Web</p>
+  <h1 style="margin-top:14px" data-i="h_title" data-html>Dağınık tablolarınızı <em>kendi kendine çalışan</em> sistemlere çeviriyoruz.</h1>
+  <p class="lead" data-i="h_lead">Excel otomasyonu, raporlama, profesyonel belgeler ve landing page. İşinizi anlatın, 24 saat içinde sabit fiyatlı net bir teklif alın.</p>
+  <div class="hero-actions">
+   <a href="#iletisim" class="btn btn-primary" data-i="h_cta1">Ücretsiz teklif al →</a>
+   <a href="#hizmetler" class="btn btn-ghost" data-i="h_cta2">Neler yapıyoruz?</a>
+  </div>
+  <div class="promise">
+   <span data-i="p1">Sabit fiyat, sürpriz yok</span>
+   <span data-i="p2">2 revizyon dahil</span>
+   <span data-i="p3">Türkçe & English</span>
+  </div>
+ </div>
+
+ <div class="sheet" aria-label="Örnek tablo">
+  <div class="sheet-top"><div class="dots"><i></i><i></i><i></i></div><span>satis_takip.xlsx</span><span class="demo-tag" data-i="demo">DEMO</span></div>
+  <table class="grid">
+   <thead><tr><th data-i="c1">Tarih</th><th data-i="c2">Ürün</th><th style="text-align:right" data-i="c3">Adet</th><th style="text-align:right" data-i="c4">Tutar</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <div class="sheet-foot">
+   <div class="kpi"><b id="k1">0 ₺</b><small data-i="k1">Toplam satış</small></div>
+   <div class="kpi"><b id="k2">0</b><small data-i="k2">Toplam adet</small></div>
+   <div class="kpi"><b id="k3">—</b><small data-i="k3">En çok satan</small></div>
+  </div>
+  <div class="bars" id="bars"></div>
+  <button class="btn btn-ghost sheet-btn" id="addRow" data-i="addrow">+ Satış ekle, toplamlar kendiliğinden güncellensin</button>
+ </div>
+</div></section>
+
+<!-- PAINS -->
+<section style="padding-top:20px"><div class="wrap reveal">
+ <p class="eyebrow" data-i="pa_eye">Tanıdık geldi mi?</p>
+ <h2 data-i="pa_title">Her ay aynı işe saatler harcamayın.</h2>
+ <div class="pains">
+  <div class="pain"><p data-i="pa1">"Ay sonu raporu yine bütün günümü aldı."</p><p class="fix" data-i="pa1f">Tek tıkla güncellenen rapor şablonu</p></div>
+  <div class="pain"><p data-i="pa2">"Üç farklı dosyadaki müşteri listesi birbirini tutmuyor."</p><p class="fix" data-i="pa2f">Temizlenmiş, birleştirilmiş tek liste</p></div>
+  <div class="pain"><p data-i="pa3">"İşimi anlatan düzgün bir sayfam yok."</p><p class="fix" data-i="pa3f">Mobil uyumlu, hızlı bir landing page</p></div>
+ </div>
+</div></section>
+
+<!-- SERVICES -->
+<section id="hizmetler" style="padding-top:20px"><div class="wrap"><div class="svc-wrap reveal">
+ <p class="eyebrow" data-i="s_eye">Hizmetler</p>
+ <h2 data-i="s_title">Beş alanda, işi baştan sona teslim ediyoruz.</h2>
+ <p class="lead" data-i="s_lead">Her işin sonunda elinize açıp hemen kullanabileceğiniz bir dosya ya da sayfa geçer. Kısa bir kullanım notu da cabası.</p>
+ <div class="svcs">
+  <div class="svc"><span class="num">01</span><h3 data-i="s1t">Excel ve iş otomasyonu</h3><p data-i="s1d">Elle yaptığınız tekrar eden işleri formüllere ve hazır şablonlara taşırız.</p><ul><li data-i="s1a">Satış, stok, cari takip dosyaları</li><li data-i="s1b">Otomatik toplam ve özet tablolar</li><li data-i="s1c">Veri temizleme ve birleştirme</li></ul></div>
+  <div class="svc"><span class="num">02</span><h3 data-i="s2t">Veri analizi ve raporlama</h3><p data-i="s2d">Rakamlarınızı karar verebileceğiniz grafiklere ve özetlere dönüştürürüz.</p><ul><li data-i="s2a">Aylık performans raporları</li><li data-i="s2b">Grafik ve gösterge panoları</li><li data-i="s2c">PDF / Excel rapor çıktısı</li></ul></div>
+  <div class="svc"><span class="num">03</span><h3 data-i="s3t">Word, PDF ve PowerPoint</h3><p data-i="s3d">Teklif, katalog, rapor ve sunumlarınızı düzenli ve profesyonel hale getiririz.</p><ul><li data-i="s3a">Kurumsal şablonlar</li><li data-i="s3b">Sunum tasarımı ve düzenleme</li><li data-i="s3c">Belge biçimlendirme</li></ul></div>
+  <div class="svc"><span class="num">04</span><h3 data-i="s4t">Web sitesi ve landing page</h3><p data-i="s4d">Tek sayfalık, hızlı ve mobil uyumlu tanıtım sayfası hazırlarız.</p><ul><li data-i="s4a">WhatsApp / e-posta butonları</li><li data-i="s4b">Türkçe ve İngilizce içerik</li><li data-i="s4c">Ücretsiz yayına alma desteği</li></ul></div>
+  <div class="svc"><span class="num">05</span><h3 data-i="s5t">Fırsat araştırma ve teklif</h3><p data-i="s5d">İhale, ilan ve iş fırsatlarını araştırıp teklif dosyanızı hazırlarız.</p><ul><li data-i="s5a">Fırsat listesi ve değerlendirme</li><li data-i="s5b">Teklif metni ve fiyat tablosu</li><li data-i="s5c">Sunuma hazır teklif belgesi</li></ul></div>
+  <div class="svc cta"><div><h3 data-i="s6t">Listede yok mu?</h3><p data-i="s6d">İşinizi kısaca anlatın. Yapabileceksek net bir teklif veririz, yapamayacaksak bunu da açıkça söyleriz.</p></div><a href="#iletisim" class="btn" data-i="s6b">İşimi anlatayım →</a></div>
+ </div>
+</div></div></section>
+
+<!-- PROCESS -->
+<section id="surec" style="padding-top:20px"><div class="wrap reveal">
+ <p class="eyebrow" data-i="st_eye">Süreç</p>
+ <h2 data-i="st_title">Dört adımda, sürprizsiz.</h2>
+ <div class="steps">
+  <div class="step"><h3 data-i="st1t">İşi anlatırsınız</h3><p data-i="st1d">Formu doldurun ya da WhatsApp'tan yazın. Varsa örnek dosyayı ekleyin.</p></div>
+  <div class="step"><h3 data-i="st2t">Sabit teklif</h3><p data-i="st2d">24 saat içinde kapsam, teslim süresi ve sabit fiyatı yazılı olarak gönderiyoruz.</p></div>
+  <div class="step"><h3 data-i="st3t">Çalışma ve ara kontrol</h3><p data-i="st3d">İşin ortasında bir ara görünüm paylaşıyoruz, yön değiştirmek gerekirse erkenden konuşuyoruz.</p></div>
+  <div class="step"><h3 data-i="st4t">Teslim ve revizyon</h3><p data-i="st4d">Dosyalar ve kısa kullanım notu teslim edilir. 2 revizyon hakkınız vardır.</p></div>
+ </div>
+</div></section>
+
+<!-- DEAL -->
+<section style="padding-top:20px"><div class="wrap reveal">
+ <p class="eyebrow" data-i="d_eye">Çalışma koşulları</p>
+ <h2 data-i="d_title">Baştan bilinen kurallar.</h2>
+ <div class="deal">
+  <div class="box"><h3 data-i="d1t">Her işte</h3><ul>
+   <li><b>✓</b><span data-i="d1a">Yazılı kapsam ve sabit fiyat</span></li>
+   <li><b>✓</b><span data-i="d1b">Teslimden sonra 2 revizyon hakkı</span></li>
+   <li><b>✓</b><span data-i="d1c">Dosyalarınız ve verileriniz yalnızca sizin işiniz için kullanılır</span></li>
+   <li><b>✓</b><span data-i="d1d">Kapsam dışı istekler önceden ayrıca fiyatlandırılır</span></li>
+  </ul></div>
+  <div class="box hl"><h3 data-i="d2t">Ödeme</h3><ul>
+   <li><b>1</b><span data-i="d2a">%50 başlangıçta, işe onay verdiğinizde</span></li>
+   <li><b>2</b><span data-i="d2b">%50 teslimde, işi kontrol ettikten sonra</span></li>
+   <li><b>↺</b><span data-i="d2c">Bionluk, Fiverr veya Upwork üzerinden de çalışabiliriz</span></li>
+  </ul></div>
+ </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="sss" style="padding-top:20px"><div class="wrap reveal">
+ <p class="eyebrow" data-i="f_eye">Sık sorulanlar</p>
+ <h2 data-i="f_title">Aklınıza takılanlar</h2>
+ <div class="faq">
+  <details><summary data-i="f1q">Fiyatı nasıl belirliyorsunuz?</summary><p data-i="f1a">İşin kapsamına ve süresine göre. Sabit liste yerine işinize özel, sabit bir fiyat veriyoruz. Teklif ücretsiz ve sizi bağlamıyor.</p></details>
+  <details><summary data-i="f2q">Ne kadar sürede teslim ediyorsunuz?</summary><p data-i="f2a">Küçük Excel ve belge işleri çoğunlukla birkaç iş günü sürer. Kesin süre teklifte yazılı olarak yer alır.</p></details>
+  <details><summary data-i="f3q">Hangi programlarla çalışıyorsunuz?</summary><p data-i="f3a">Microsoft Excel, Word ve PowerPoint ile Google Sheets. Web sayfaları ek bir program gerektirmeyen tek dosya olarak teslim edilir.</p></details>
+  <details><summary data-i="f4q">Dosyalarım güvende mi?</summary><p data-i="f4a">Gönderdiğiniz dosyalar yalnızca sizin işiniz için kullanılır ve üçüncü kişilerle paylaşılmaz. Gerekirse gizlilik sözleşmesi imzalayabiliriz.</p></details>
+  <details><summary data-i="f5q">Yeni bir ajans mısınız?</summary><p data-i="f5a">Evet. Bu yüzden her işe birebir ilgi gösteriyor, hızlı dönüş yapıyoruz. Sitedeki tablo bir demodur; gerçek müşteri işlerini izin alarak burada paylaşacağız.</p></details>
+ </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="iletisim" style="padding-top:20px"><div class="wrap"><div class="contact reveal">
+ <div>
+  <p class="eyebrow" data-i="c_eye">İletişim</p>
+  <h2 data-i="c_title">İşinizi anlatın, teklifi biz hazırlayalım.</h2>
+  <p class="lead" data-i="c_lead">Formu doldurduğunuzda mesajınız e-posta programınızda hazır olarak açılır. İsterseniz doğrudan WhatsApp'tan da yazabilirsiniz.</p>
+  <div class="contact-ways" id="ways"></div>
+ </div>
+ <form id="f">
+  <label for="fn" data-i="fl1">Adınız / firmanız</label><input id="fn" required>
+  <label for="fs" data-i="fl2">Hangi konuda?</label>
+  <select id="fs"><option data-i="o1">Excel ve iş otomasyonu</option><option data-i="o2">Veri analizi ve raporlama</option><option data-i="o3">Word / PDF / PowerPoint</option><option data-i="o4">Web sitesi / landing page</option><option data-i="o5">Fırsat araştırma ve teklif</option><option data-i="o6">Diğer</option></select>
+  <label for="fm" data-i="fl3">İşi kısaca anlatın</label><textarea id="fm" required data-ph="ph"></textarea>
+  <label for="fd" data-i="fl4">Ne zamana lazım? (isteğe bağlı)</label><input id="fd">
+  <button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" data-i="send">Teklif iste →</button>
+  <p class="note" data-i="fnote">Hiçbir bilgi sitede saklanmaz. Mesaj kendi e-posta programınızdan gönderilir.</p>
+ </form>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> MCT</span><span data-i="foot">Excel · Veri · Belge · Web — Türkçe & English</span></div></footer>
+
+<script>
+/* ======= İLETİŞİM BİLGİLERİ — sadece burayı doldurun ======= */
+const CONTACT = {
+  email: "mehtitayfun20@gmail.com",
+  whatsapp: "905413753598",   // ülke koduyla, boşluksuz
+  linkedin: ""      // ör. "https://www.linkedin.com/in/..."
+};
+/* ============================================================ */
+
+const EN = {
+ nav1:"Services",nav2:"Process",nav3:"FAQ",navcta:"Get a quote",
+ h_eye:"Excel · Data · Documents · Web",
+ h_title:'We turn messy spreadsheets into systems that <em>run themselves</em>.',
+ h_lead:"Excel automation, reporting, professional documents and landing pages. Describe your task and get a clear fixed-price quote within 24 hours.",
+ h_cta1:"Get a free quote →",h_cta2:"What we do",p1:"Fixed price, no surprises",p2:"2 revisions included",p3:"English & Turkish",
+ demo:"DEMO",c1:"Date",c2:"Product",c3:"Qty",c4:"Amount",k1:"Total sales",k2:"Total units",k3:"Top seller",addrow:"+ Add a sale, totals update on their own",
+ pa_eye:"Sound familiar?",pa_title:"Stop losing hours to the same task every month.",
+ pa1:"“The month-end report ate my whole day again.”",pa1f:"A report template that updates in one click",
+ pa2:"“The customer lists in three files never match.”",pa2f:"One clean, merged list",
+ pa3:"“I don't have a proper page that explains my business.”",pa3f:"A fast, mobile-friendly landing page",
+ s_eye:"Services",s_title:"Five areas, delivered end to end.",s_lead:"Every job ends with a file or page you can open and use right away, plus a short how-to note.",
+ s1t:"Excel & workflow automation",s1d:"We move your repetitive manual work into formulas and ready-made templates.",s1a:"Sales, stock and account trackers",s1b:"Automatic totals and summary tables",s1c:"Data cleaning and merging",
+ s2t:"Data analysis & reporting",s2d:"We turn your numbers into charts and summaries you can decide on.",s2a:"Monthly performance reports",s2b:"Charts and KPI dashboards",s2c:"PDF / Excel report output",
+ s3t:"Word, PDF & PowerPoint",s3d:"We make your proposals, catalogs, reports and decks clean and professional.",s3a:"Branded templates",s3b:"Presentation design and editing",s3c:"Document formatting",
+ s4t:"Websites & landing pages",s4d:"A fast, mobile-friendly single-page site for your business.",s4a:"WhatsApp / email buttons",s4b:"English and Turkish content",s4c:"Free help getting it online",
+ s5t:"Opportunity research & proposals",s5d:"We research tenders, listings and leads and prepare your proposal.",s5a:"Opportunity list and scoring",s5b:"Proposal copy and price table",s5c:"Ready-to-send proposal document",
+ s6t:"Not on the list?",s6d:"Tell us briefly. If we can do it, you get a clear quote. If we can't, we'll say so honestly.",s6b:"Describe my task →",
+ st_eye:"Process",st_title:"Four steps, no surprises.",
+ st1t:"You describe the task",st1d:"Fill in the form or message us on WhatsApp. Attach a sample file if you have one.",
+ st2t:"Fixed quote",st2d:"Within 24 hours you get the scope, delivery time and a fixed price in writing.",
+ st3t:"Work & check-in",st3d:"We share a midway preview so we can change direction early if needed.",
+ st4t:"Delivery & revisions",st4d:"You get the files and a short how-to note. Two revisions are included.",
+ d_eye:"Terms",d_title:"Rules you know up front.",d1t:"On every job",d1a:"Written scope and fixed price",d1b:"2 revisions after delivery",d1c:"Your files and data are used only for your job",d1d:"Out-of-scope requests are priced separately, in advance",
+ d2t:"Payment",d2a:"50% up front, when you approve the job",d2b:"50% on delivery, after you review it",d2c:"We can also work through Fiverr, Upwork or Bionluk",
+ f_eye:"FAQ",f_title:"Common questions",
+ f1q:"How do you set the price?",f1a:"By scope and time. Instead of a fixed list, you get a fixed price tailored to your job. Quotes are free and non-binding.",
+ f2q:"How fast do you deliver?",f2a:"Small Excel and document jobs usually take a few working days. The exact time is written in the quote.",
+ f3q:"Which tools do you use?",f3a:"Microsoft Excel, Word, PowerPoint and Google Sheets. Web pages are delivered as a single file that needs no extra software.",
+ f4q:"Are my files safe?",f4a:"Your files are used only for your job and never shared with third parties. We can sign an NDA if needed.",
+ f5q:"Are you a new agency?",f5a:"Yes, which means personal attention and quick replies on every job. The spreadsheet on this page is a demo; we'll share real client work here only with permission.",
+ c_eye:"Contact",c_title:"Tell us about the job, we'll prepare the quote.",c_lead:"When you submit the form, the message opens ready in your email app. You can also message us directly on WhatsApp.",
+ fl1:"Your name / company",fl2:"What's it about?",fl3:"Describe the task briefly",fl4:"When do you need it? (optional)",
+ o1:"Excel & workflow automation",o2:"Data analysis & reporting",o3:"Word / PDF / PowerPoint",o4:"Website / landing page",o5:"Opportunity research & proposal",o6:"Other",
+ send:"Request a quote →",fnote:"Nothing is stored on this site. The message is sent from your own email app.",
+ foot:"Excel · Data · Documents · Web — English & Turkish",
+ ph:"e.g. I need an Excel file to track monthly sales with automatic totals.",
+ w_wa:"Message on WhatsApp",w_mail:"Send an email",w_in:"LinkedIn",w_none:"Contact details will be added soon.",
+ subj:"Quote request",mail_missing:"The email address hasn't been added yet. Please reach us on WhatsApp."
+};
+const TR_EXTRA = {ph:"Örn: Aylık satışları takip edeceğim, toplamları otomatik alan bir Excel dosyası istiyorum.",
+ w_wa:"WhatsApp'tan yazın",w_mail:"E-posta gönderin",w_in:"LinkedIn",w_none:"İletişim bilgileri yakında eklenecek.",
+ subj:"Teklif talebi",mail_missing:"E-posta adresi henüz eklenmedi. Lütfen WhatsApp'tan ulaşın."};
+
+const TR = {};
+document.querySelectorAll("[data-i]").forEach(el=>{TR[el.dataset.i]= el.hasAttribute("data-html")?el.innerHTML:el.textContent});
+Object.assign(TR,TR_EXTRA);
+let lang = "tr";
+const t = k => (lang==="en"?EN:TR)[k] || TR[k];
+
+function setLang(l){
+  lang=l; document.documentElement.lang=l;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const v=t(el.dataset.i); if(v==null) return;
+    if(el.hasAttribute("data-html")||el.dataset.i==="h_title") el.innerHTML=v; else el.textContent=v;
+  });
+  document.getElementById("fm").placeholder=t("ph");
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  renderWays(); renderSheet();
+  try{localStorage.setItem("mct_lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* contact */
+function renderWays(){
+  const w=document.getElementById("ways"); w.innerHTML="";
+  const add=(href,ico,label,sub)=>{const a=document.createElement("a");a.className="cway";a.href=href;if(href.startsWith("http"))a.target="_blank";a.rel="noopener";
+    a.innerHTML=`<span style="font-size:1.3rem">${ico}</span><span></span>`;a.lastChild.textContent=label;const s=document.createElement("small");s.textContent=sub;a.lastChild.appendChild(s);w.appendChild(a)};
+  if(CONTACT.whatsapp) add("https://wa.me/"+CONTACT.whatsapp,"💬",t("w_wa"),"+"+CONTACT.whatsapp);
+  if(CONTACT.email) add("mailto:"+CONTACT.email,"✉️",t("w_mail"),CONTACT.email);
+  if(CONTACT.linkedin) add(CONTACT.linkedin,"in",t("w_in"),CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/,""));
+  if(!w.children.length){const p=document.createElement("p");p.className="note";p.textContent=t("w_none");w.appendChild(p)}
+}
+document.getElementById("f").onsubmit=e=>{
+  e.preventDefault();
+  const n=fn.value.trim(),s=fs.value,m=fm.value.trim(),d=fd.value.trim();
+  const body=`${t("fl1")}: ${n}\n${t("fl2")}: ${s}\n${d?t("fl4")+": "+d+"\n":""}\n${m}`;
+  if(CONTACT.email) location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("subj")+" — "+s)}&body=${encodeURIComponent(body)}`;
+  else if(CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`,"_blank");
+  else {const n=document.querySelector("#f .note");n.textContent=t("mail_missing");n.style.color="#B4541B"}
+};
+
+/* demo sheet */
+const PRODUCTS={tr:["Kahve","Çay","Kurabiye","Termos"],en:["Coffee","Tea","Cookies","Flask"]};
+const PRICES=[180,95,60,450];
+let data=[[0,"02.12",3],[1,"03.12",5],[0,"05.12",2],[3,"06.12",1]];
+function fmt(n){return new Intl.NumberFormat(lang==="en"?"en-US":"tr-TR").format(n)}
+function renderSheet(fresh){
+  const tb=document.getElementById("rows"); tb.innerHTML="";
+  data.slice(-5).forEach((r,i,arr)=>{const tr=document.createElement("tr");if(fresh&&i===arr.length-1)tr.className="new";
+    tr.innerHTML=`<td>${r[1]}</td><td>${PRODUCTS[lang][r[0]]}</td><td class="n">${r[2]}</td><td class="n">${fmt(r[2]*PRICES[r[0]])} ₺</td>`;tb.appendChild(tr)});
+  const tot=data.reduce((s,r)=>s+r[2]*PRICES[r[0]],0), qty=data.reduce((s,r)=>s+r[2],0);
+  const by=[0,0,0,0]; data.forEach(r=>by[r[0]]+=r[2]*PRICES[r[0]]);
+  const top=by.indexOf(Math.max(...by));
+  k1.textContent=fmt(tot)+" ₺"; k2.textContent=fmt(qty); k3.textContent=PRODUCTS[lang][top];
+  const b=document.getElementById("bars"); b.innerHTML=""; const mx=Math.max(...by);
+  by.forEach((v,i)=>{const x=document.createElement("i");x.style.height=(8+46*v/mx)+"px";if(i===top)x.className="hi";x.title=PRODUCTS[lang][i];b.appendChild(x)});
+}
+let day=7;
+document.getElementById("addRow").onclick=()=>{data.push([Math.floor(Math.random()*4),String(day++).padStart(2,"0")+".12",1+Math.floor(Math.random()*5)]);renderSheet(true)};
+
+/* misc */
+document.getElementById("yr").textContent=new Date().getFullYear();
+addEventListener("scroll",()=>document.getElementById("top").classList.toggle("scrolled",scrollY>10));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+let saved="tr"; try{saved=localStorage.getItem("mct_lang")||(navigator.language.startsWith("tr")?"tr":"en")}catch(e){}
+setLang(saved==="en"?"en":"tr");
+</script>
+</body>
+</html>
