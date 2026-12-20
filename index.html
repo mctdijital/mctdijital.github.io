@@ -8,6 +8,11 @@
 <meta name="description" content="MCT; Excel otomasyonu, veri analizi ve raporlama, Word/PDF/PowerPoint belgeleri ve landing page hazırlar. 24 saat içinde sabit fiyat teklifi.">
 <meta property="og:title" content="MCT — Excel, veri ve web işleriniz">
 <meta property="og:description" content="Dağınık tabloları düzenli sistemlere, verileri anlaşılır raporlara çeviriyoruz. Türkçe & English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mctdijital.github.io/">
+<link rel="canonical" href="https://mctdijital.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='8' fill='%231E6B4F'/%3E%3Cpath d='M6 6h7.5v7.5H6zM16.5 6H24v7.5h-7.5zM6 16.5h7.5V24H6z' fill='%23fff'/%3E%3Cpath d='M16.5 16.5H24V24h-7.5z' fill='%23E8A33D'/%3E%3C/svg%3E">
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -28,7 +33,8 @@ h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
 h3{font-size:1.25rem;font-weight:500}
 .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:620px}
-section{padding:96px 0}
+section{padding:96px 0;scroll-margin-top:60px}
+@media(max-width:860px){section{padding:60px 0}}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:transform .15s,background .15s;cursor:pointer;font-size:1rem;font-family:inherit}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:var(--green);border-color:var(--green);color:#fff}
@@ -140,6 +146,8 @@ textarea{min-height:110px;resize:vertical}
 .cway{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:500}
 .cway:hover{border-color:var(--green)}
 .cway small{display:block;color:var(--muted);font-weight:400}
+.send-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.send-row .btn{justify-content:center;padding:14px 12px}
+@media(max-width:520px){.send-row{grid-template-columns:1fr}}
 .note{font-size:.82rem;color:var(--muted);margin-top:12px}
 @media(max-width:860px){.contact{grid-template-columns:1fr;padding:36px 22px}}
 
@@ -275,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
  <div>
   <p class="eyebrow" data-i="c_eye">İletişim</p>
   <h2 data-i="c_title">İşinizi anlatın, teklifi biz hazırlayalım.</h2>
-  <p class="lead" data-i="c_lead">Formu doldurduğunuzda mesajınız e-posta programınızda hazır olarak açılır. İsterseniz doğrudan WhatsApp'tan da yazabilirsiniz.</p>
+  <p class="lead" data-i="c_lead">Formu doldurun, mesajınız WhatsApp'ta ya da e-postanızda hazır açılsın. Dilerseniz Bionluk veya Fiverr üzerinden de sipariş verebilirsiniz.</p>
   <div class="contact-ways" id="ways"></div>
  </div>
  <form id="f">
@@ -284,8 +292,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <select id="fs"><option data-i="o1">Excel ve iş otomasyonu</option><option data-i="o2">Veri analizi ve raporlama</option><option data-i="o3">Word / PDF / PowerPoint</option><option data-i="o4">Web sitesi / landing page</option><option data-i="o5">Fırsat araştırma ve teklif</option><option data-i="o6">Diğer</option></select>
   <label for="fm" data-i="fl3">İşi kısaca anlatın</label><textarea id="fm" required data-ph="ph"></textarea>
   <label for="fd" data-i="fl4">Ne zamana lazım? (isteğe bağlı)</label><input id="fd">
-  <button class="btn btn-primary" style="margin-top:20px;width:100%;justify-content:center" data-i="send">Teklif iste →</button>
-  <p class="note" data-i="fnote">Hiçbir bilgi sitede saklanmaz. Mesaj kendi e-posta programınızdan gönderilir.</p>
+  <div class="send-row"><button class="btn btn-primary" type="submit" value="wa" data-i="send_wa">WhatsApp ile gönder</button><button class="btn btn-ghost" type="submit" value="mail" data-i="send">E-posta ile gönder</button></div>
+  <p class="note" data-i="fnote">Hiçbir bilgi sitede saklanmaz. Mesajınız WhatsApp'ta ya da e-posta programınızda hazır açılır, göndermeyi siz onaylarsınız.</p>
  </form>
 </div></div></section>
 </main>
@@ -297,6 +305,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 const CONTACT = {
   email: "mehtitayfun20@gmail.com",
   whatsapp: "905413753598",   // ülke koduyla, boşluksuz
+  bionluk: "https://bionluk.com/mctdijital",
+  fiverr: "https://www.fiverr.com/mctdijital",
   linkedin: ""      // ör. "https://www.linkedin.com/in/..."
 };
 /* ============================================================ */
@@ -332,17 +342,17 @@ const EN = {
  f3q:"Which tools do you use?",f3a:"Microsoft Excel, Word, PowerPoint and Google Sheets. Web pages are delivered as a single file that needs no extra software.",
  f4q:"Are my files safe?",f4a:"Your files are used only for your job and never shared with third parties. We can sign an NDA if needed.",
  f5q:"Are you a new agency?",f5a:"Yes, which means personal attention and quick replies on every job. The spreadsheet on this page is a demo; we'll share real client work here only with permission.",
- c_eye:"Contact",c_title:"Tell us about the job, we'll prepare the quote.",c_lead:"When you submit the form, the message opens ready in your email app. You can also message us directly on WhatsApp.",
+ c_eye:"Contact",c_title:"Tell us about the job, we'll prepare the quote.",c_lead:"Fill in the form and your message opens ready in WhatsApp or your email app. You can also order through Fiverr or Bionluk.",
  fl1:"Your name / company",fl2:"What's it about?",fl3:"Describe the task briefly",fl4:"When do you need it? (optional)",
  o1:"Excel & workflow automation",o2:"Data analysis & reporting",o3:"Word / PDF / PowerPoint",o4:"Website / landing page",o5:"Opportunity research & proposal",o6:"Other",
- send:"Request a quote →",fnote:"Nothing is stored on this site. The message is sent from your own email app.",
+ send:"Send by email",send_wa:"Send on WhatsApp",fnote:"Nothing is stored on this site. Your message opens ready in WhatsApp or your email app, and you confirm sending it.",
  foot:"Excel · Data · Documents · Web — English & Turkish",
  ph:"e.g. I need an Excel file to track monthly sales with automatic totals.",
- w_wa:"Message on WhatsApp",w_mail:"Send an email",w_in:"LinkedIn",w_none:"Contact details will be added soon.",
+ w_wa:"Message on WhatsApp",w_mail:"Send an email",w_bi:"Order on Bionluk",w_fi:"Order on Fiverr",w_in:"LinkedIn",w_none:"Contact details will be added soon.",
  subj:"Quote request",mail_missing:"The email address hasn't been added yet. Please reach us on WhatsApp."
 };
 const TR_EXTRA = {ph:"Örn: Aylık satışları takip edeceğim, toplamları otomatik alan bir Excel dosyası istiyorum.",
- w_wa:"WhatsApp'tan yazın",w_mail:"E-posta gönderin",w_in:"LinkedIn",w_none:"İletişim bilgileri yakında eklenecek.",
+ w_wa:"WhatsApp'tan yazın",w_mail:"E-posta gönderin",w_bi:"Bionluk'tan sipariş verin",w_fi:"Fiverr'dan sipariş verin",w_in:"LinkedIn",w_none:"İletişim bilgileri yakında eklenecek.",
  subj:"Teklif talebi",mail_missing:"E-posta adresi henüz eklenmedi. Lütfen WhatsApp'tan ulaşın."};
 
 const TR = {};
@@ -369,17 +379,20 @@ function renderWays(){
   const w=document.getElementById("ways"); w.innerHTML="";
   const add=(href,ico,label,sub)=>{const a=document.createElement("a");a.className="cway";a.href=href;if(href.startsWith("http"))a.target="_blank";a.rel="noopener";
     a.innerHTML=`<span style="font-size:1.3rem">${ico}</span><span></span>`;a.lastChild.textContent=label;const s=document.createElement("small");s.textContent=sub;a.lastChild.appendChild(s);w.appendChild(a)};
-  if(CONTACT.whatsapp) add("https://wa.me/"+CONTACT.whatsapp,"💬",t("w_wa"),"+"+CONTACT.whatsapp);
+  if(CONTACT.whatsapp) add("https://wa.me/"+CONTACT.whatsapp,"💬",t("w_wa"),"+"+CONTACT.whatsapp.replace(/^(90)(\d{3})(\d{3})(\d{2})(\d{2})$/,"$1 $2 $3 $4 $5"));
   if(CONTACT.email) add("mailto:"+CONTACT.email,"✉️",t("w_mail"),CONTACT.email);
+  const bi=()=>CONTACT.bionluk&&add(CONTACT.bionluk,"🛒",t("w_bi"),"bionluk.com/mctdijital"), fi=()=>CONTACT.fiverr&&add(CONTACT.fiverr,"🛒",t("w_fi"),"fiverr.com/mctdijital");
+  if(lang==="en"){fi();bi()}else{bi();fi()}
   if(CONTACT.linkedin) add(CONTACT.linkedin,"in",t("w_in"),CONTACT.linkedin.replace(/^https?:\/\/(www\.)?/,""));
   if(!w.children.length){const p=document.createElement("p");p.className="note";p.textContent=t("w_none");w.appendChild(p)}
 }
 document.getElementById("f").onsubmit=e=>{
   e.preventDefault();
   const n=fn.value.trim(),s=fs.value,m=fm.value.trim(),d=fd.value.trim();
-  const body=`${t("fl1")}: ${n}\n${t("fl2")}: ${s}\n${d?t("fl4")+": "+d+"\n":""}\n${m}`;
-  if(CONTACT.email) location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("subj")+" — "+s)}&body=${encodeURIComponent(body)}`;
-  else if(CONTACT.whatsapp) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`,"_blank");
+  const body=`${t("fl1")}: ${n}\n${t("fl2").replace("?","")}: ${s}\n${d?t("fl4").replace(/\?.*/,"")+": "+d+"\n":""}\n${m}`;
+  const viaWa=!(e.submitter&&e.submitter.value==="mail");
+  if(CONTACT.whatsapp&&viaWa) window.open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(body)}`,"_blank","noopener");
+  else if(CONTACT.email) location.href=`mailto:${CONTACT.email}?subject=${encodeURIComponent(t("subj")+" — "+s)}&body=${encodeURIComponent(body)}`;
   else {const n=document.querySelector("#f .note");n.textContent=t("mail_missing");n.style.color="#B4541B"}
 };
 
@@ -399,8 +412,9 @@ function renderSheet(fresh){
   const b=document.getElementById("bars"); b.innerHTML=""; const mx=Math.max(...by);
   by.forEach((v,i)=>{const x=document.createElement("i");x.style.height=(8+46*v/mx)+"px";if(i===top)x.className="hi";x.title=PRODUCTS[lang][i];b.appendChild(x)});
 }
-let day=7;
-document.getElementById("addRow").onclick=()=>{data.push([Math.floor(Math.random()*4),String(day++).padStart(2,"0")+".12",1+Math.floor(Math.random()*5)]);renderSheet(true)};
+let day=new Date(2026,11,7);
+const nextDay=()=>{const s=String(day.getDate()).padStart(2,"0")+"."+String(day.getMonth()+1).padStart(2,"0");day.setDate(day.getDate()+1);return s};
+document.getElementById("addRow").onclick=()=>{data.push([Math.floor(Math.random()*4),nextDay(),1+Math.floor(Math.random()*5)]);renderSheet(true)};
 
 /* misc */
 document.getElementById("yr").textContent=new Date().getFullYear();
