@@ -38,7 +38,7 @@ body{font:17px/1.6 Inter,system-ui,sans-serif;background:var(--paper);color:var(
 a{color:inherit}img{max-width:100%;height:auto;display:block}ul,ol{list-style:none}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;letter-spacing:-.015em;line-height:1.14;text-wrap:balance}
 h1{font-size:3.6rem}h2{font-size:2.4rem}h3{font-size:1.3rem}h4{font-size:1rem;font-weight:600}
-em{color:var(--green)}
+em{color:var(--green);font-style:normal}
 .wrap{max-width:1144px;margin:0 auto;padding:0 24px}
 section{padding:88px 0}
 .lead{font-size:1.14rem;color:var(--muted);max-width:38em;margin-top:14px}
@@ -115,7 +115,7 @@ label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 6px}label sma
 input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid #8A938D;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 textarea{resize:vertical;display:block}::placeholder{color:#6B756F;opacity:1}
 [aria-invalid=true]{border-color:#A8380F}.err{color:#A8380F;font-size:.92rem;margin-top:4px}
-.send{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.send .btn{padding:11px 12px}
+.send{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;margin-top:20px}.send .btn{padding:11px 8px;gap:7px;font-size:.93rem;white-space:nowrap}
 .done{background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}.done[hidden],.err[hidden]{display:none}.done .btn{margin-top:12px;min-height:44px}
 .note{font-size:.92rem;color:var(--muted);margin-top:14px}
 footer{background:var(--ink);color:#C3CBC6;border-top:1px solid #2B3832;padding:26px 0;font-size:.95rem}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px}footer a{margin-left:auto}
@@ -167,7 +167,7 @@ footer{background:var(--ink);color:#C3CBC6;border-top:1px solid #2B3832;padding:
 <section id="fiyatlar"><div class="wrap">
  <h2>Services</h2><p class="lead">Tell us about your task and you get the exact price before we start. It does not change afterwards.</p>
  <div class="cards">
-   <article class="card"><h3>Excel tracker</h3><p class="price"><span>from</span> <b>$10</b><small>for a one-sheet tracker</small></p><p>Track sales, stock, income or expenses. You type in the data, the totals update on their own.</p><ul><li>Ready-made input sheet</li><li>Dashboard, monthly report and charts if you need them</li><li>No password, so you can edit it later</li></ul>
+   <article class="card"><h3>Excel tracker</h3><p class="price"><span>from</span> <b>$10</b> <small>for a one-sheet tracker</small></p><p>Track sales, stock, income or expenses. You type in the data, the totals update on their own.</p><ul><li>Ready-made input sheet</li><li>Dashboard, monthly report and charts if you need them</li><li>No password, so you can edit it later</li></ul>
     <a class="btn btn-line" href="https://wa.me/905413753598?text=Hi%2C%20I%20found%20you%20through%20your%20website.%20I%20need%20an%20Excel%20tracker." target="_blank" rel="noopener" aria-label="Excel tracker: Get a price"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm-3.5 7.8h7v1.5h-7v-1.5Zm0-3h7v1.5h-7V7.8Zm0 6h4.5v1.5H8.5v-1.5Z" fill="currentColor"/></svg>Get a price</a></article>
    <article class="card"><h3>Excel fixes</h3><p class="price"><b class="q">Price on request</b></p><p>Broken formulas, totals that do not add up, lists that will not merge. Send the file and we find and fix the problem.</p><ul><li>Formula and table errors</li><li>List cleaning and merging</li><li>A note on what was fixed</li></ul>
     <a class="btn btn-line" href="https://wa.me/905413753598?text=Hi%2C%20I%20found%20you%20through%20your%20website.%20My%20Excel%20file%20needs%20fixing." target="_blank" rel="noopener" aria-label="Excel fixes: Get a price"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm-3.5 7.8h7v1.5h-7v-1.5Zm0-3h7v1.5h-7V7.8Zm0 6h4.5v1.5H8.5v-1.5Z" fill="currentColor"/></svg>Get a price</a></article>
